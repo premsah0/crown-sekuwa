@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Editorial Hospitality — Light Canvas */
+  --color-cream: #faf7f2;
+  --color-sand: #f2ece1;
+  --color-surface: #ffffff;
+  --color-ink: #1f1a17;
+  --color-taupe: #665e54;
+  --color-border-warm: #e6ddd0;
+  --color-gold-dark: #b88a2e;
+  --color-gold-dark-hover: #9a7220;
+
+  /* Dark Editorial Bands & Accents */
+  --color-espresso: #171412;
+  --color-obsidian: #0a0a0a;
+  --color-charcoal: #141414;
+  --color-charcoal-elevated: #1c1a17;
+  --color-gold: #d4af37;
+  --color-gold-hover: #e8c962;
+  --color-ivory: #f5f2eb;
+  --color-stone-muted: #a39e93;
+  --color-gold-border: rgba(212, 175, 55, 0.22);
+
+  /* Typography */
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg-cream: #faf7f2;
+  --bg-sand: #f2ece1;
+  --bg-surface: #ffffff;
+  --bg-espresso: #171412;
+  --text-ink: #1f1a17;
+  --text-taupe: #665e54;
+  --border-warm: #e6ddd0;
+  --accent-gold-dark: #b88a2e;
+  --accent-gold-dark-hover: #9a7220;
+
+  /* Preserved dark tokens for dark bands & admin portal */
+  --bg-obsidian: #12100e;
+  --bg-charcoal: #221d19;
+  --bg-roasted: #1b1714;
+  --accent-gold: #d4af37;
+  --accent-gold-hover: #c59f2e;
+  --text-ivory: #f7f2ea;
+  --text-muted: #b8aea2;
+  --border-gold: rgba(212, 175, 55, 0.18);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.28);
+    color: var(--text-ivory);
+  }
+}
+
+/* Custom subtle gold scrollbars */
+.scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.35) transparent;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Flowing multi-layer wave ribbon animations */
+@keyframes wave-drift-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wave-drift-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wave-layer-back,
+.wave-layer-mid,
+.wave-layer-front {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave-layer-back {
+    animation: wave-drift-left 28s linear infinite;
+  }
+
+  .wave-layer-mid {
+    animation: wave-drift-right 19s linear infinite;
+  }
+
+  .wave-layer-front {
+    animation: wave-drift-left 24s linear infinite;
+  }
+
+  .gallery-marquee {
+    animation: marquee 32s linear infinite;
+  }
+
+  .reviews-marquee {
+    animation: marquee-reverse 34s linear infinite;
+  }
+}
+
+/* Gallery infinite horizontal filmstrip */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.gallery-marquee,
+.reviews-marquee {
+  will-change: transform;
+}

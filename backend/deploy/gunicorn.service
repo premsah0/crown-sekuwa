@@ -1,0 +1,29 @@
+[Unit]
+Description=Gunicorn daemon for Crown Sekuwa Django API
+Requires=network.target
+After=network.target postgresql.service
+
+[Service]
+Type=notify
+# Update User/Group and paths to match your VPS user and deployment directory
+User=www-data
+Group=www-data
+RuntimeDirectory=gunicorn-crown-sekuwa
+WorkingDirectory=/var/www/crown_sekuwa/backend
+EnvironmentFile=/var/www/crown_sekuwa/backend/.env
+ExecStart=/var/www/crown_sekuwa/backend/.venv/bin/gunicorn \
+    --workers 3 \
+    --timeout 120 \
+    --bind unix:/run/gunicorn-crown-sekuwa/crown_sekuwa.sock \
+    --access-logfile - \
+    --error-logfile - \
+    config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

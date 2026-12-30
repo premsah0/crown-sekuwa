@@ -1,0 +1,4 @@
+neonize
+fastapi
+uvicorn
+python-dotenv
